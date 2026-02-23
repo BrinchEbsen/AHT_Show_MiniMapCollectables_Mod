@@ -4,7 +4,6 @@
 #include <map.h>
 
 void GUI_MiniMap__DrawRestarts__PreCallHOOK(GUI_Base* self, void* pWnd);
-SE_Map* find_current_map();
 void draw_collectibles(GUI_Base* gui, void* pWnd, SE_Map* pMap);
 void draw_collectable_icon(GUI_Base* gui, void* pWnd, EXHashCode texture, float X, float Z, u16 half_size, bool greyed);
 bool check_special_item_collected(SE_Trigger* pTrigger);

@@ -20,9 +20,12 @@ bool g_dbg_show_all = false;
 
 void GUI_MiniMap__DrawRestarts__PreCallHOOK(GUI_Base *self, void *pWnd)
 {
-    SE_Map* map = find_current_map();
+    for (int i = 0; i < SE_MapList__m_gNumMaps; i++) {
+        SE_Map* map = gMapList.m_List[i].m_pMap;
 
-    if (map != NULL) {
+        if (map->m_State != Running) continue;
+        if (map->m_TriggerList.m_pTriggers == NULL) continue;
+
         draw_collectibles(self, pWnd, map);
     }
 
@@ -31,33 +34,6 @@ void GUI_MiniMap__DrawRestarts__PreCallHOOK(GUI_Base *self, void *pWnd)
     if (g_pad_button_edge_down(PAD_BUTTON_DPAD_DOWN)) {
         g_dbg_show_all = !g_dbg_show_all;
     }
-}
-
-SE_Map* find_current_map()
-{
-    SE_Map* current_map = GetSpyroMap(0);
-
-    if (current_map == NULL) return NULL;
-
-    if (current_map->m_State != Running) {
-        return NULL;
-    }
-
-    EXHashCode fh = MINIMAP_CURRENT_FILEHASH;
-    EXHashCode mh = MINIMAP_CURRENT_MAPHASH;
-
-    if ((current_map->m_MapHashCode == 0) || (current_map->m_MapHashCode == 0xFFFFFFFF))
-    {
-        if (current_map->m_MapGeoHashCode == fh) {
-            return current_map;
-        }
-    } else {
-        if ((current_map->m_MapGeoHashCode == fh) && (current_map->m_MapHashCode == mh)) {
-            return current_map;
-        }
-    }
-
-    return NULL;
 }
 
 void draw_collectibles(GUI_Base* gui, void* pWnd, SE_Map* pMap) {
